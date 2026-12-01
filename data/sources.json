@@ -1,0 +1,38 @@
+[
+  {
+    "ticker": "TSLA",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/TSLA?period1=1388534400&period2=1767225600&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+    "sha256": "60ef793e83dd678f53bad5e4d97541ed7eecfc096fc82ed7108681651d2b1e8d",
+    "rows": 3018,
+    "first": "2014-01-02T14:30:00+00:00",
+    "last": "2025-12-31T14:30:00+00:00",
+    "fetched_at": "2026-11-30T15:18:47.267294+00:00"
+  },
+  {
+    "ticker": "^GSPC",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1388534400&period2=1767225600&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+    "sha256": "a537f724b38d99b32fff9df74deaf6bb992e82d25751cd33d889f3c6e0a3f58e",
+    "rows": 3018,
+    "first": "2014-01-02T14:30:00+00:00",
+    "last": "2025-12-31T14:30:00+00:00",
+    "fetched_at": "2026-11-30T15:18:47.165540+00:00"
+  },
+  {
+    "ticker": "^IXIC",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?period1=1388534400&period2=1767225600&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+    "sha256": "bae4f4e959dc1f3aace82d6721c89e7366c49cbc99f31933ac49ff03068c84ef",
+    "rows": 3018,
+    "first": "2014-01-02T14:30:00+00:00",
+    "last": "2025-12-31T14:30:00+00:00",
+    "fetched_at": "2026-11-30T15:18:47.267973+00:00"
+  },
+  {
+    "ticker": "^VIX",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EVIX?period1=1388534400&period2=1767225600&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+    "sha256": "0e559d9bab62f45e07bc6f93c8aaf7c6e25c45e37fd14e17a12d5c91f2afb487",
+    "rows": 3130,
+    "first": "2014-01-02T08:00:00+00:00",
+    "last": "2025-12-31T08:00:00+00:00",
+    "fetched_at": "2026-11-30T15:18:47.239990+00:00"
+  }
+]

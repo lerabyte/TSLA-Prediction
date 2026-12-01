@@ -1,0 +1,1 @@
+A Python stock prediction project using XGBoost to forecast Tesla's five-day returns, with feature engineering, chronological evaluation, trading backtests, and visualizations.

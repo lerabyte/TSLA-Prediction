@@ -1,0 +1,146 @@
+{
+  "run_at_utc": "2026-11-30T15:21:26.828765+00:00",
+  "implementation": "New implementation of the script's method, not a reproduction of unavailable NVIDIA code",
+  "config": {
+    "symbol": "TSLA",
+    "context_symbols": [
+      "^GSPC",
+      "^IXIC",
+      "^VIX"
+    ],
+    "download_start": "2014-01-01",
+    "download_end_exclusive": "2026-01-01",
+    "train_start": "2015-01-01",
+    "validation_start": "2022-01-01",
+    "test_start": "2024-01-01",
+    "test_end": "2025-12-31",
+    "horizon_sessions": 5,
+    "threshold": 0.02,
+    "cost_per_side": 0.001,
+    "starting_capital": 10000.0,
+    "allocation": "All available equity in one long position; fractional shares; no leverage",
+    "entry": "Next trading session's open after a qualifying close-of-day signal",
+    "exit": "Close of the fifth trading session after the signal",
+    "overlap": "Ignore additional signals while a position is open",
+    "cash_interest": 0.0,
+    "parameters": {
+      "objective": "reg:squarederror",
+      "eval_metric": "rmse",
+      "max_depth": 3,
+      "learning_rate": 0.03,
+      "min_child_weight": 20,
+      "subsample": 0.8,
+      "colsample_bytree": 0.8,
+      "reg_lambda": 10.0,
+      "reg_alpha": 0.0,
+      "tree_method": "hist",
+      "random_state": 42,
+      "n_jobs": 2
+    },
+    "max_trees": 1500,
+    "early_stopping_rounds": 75
+  },
+  "sources": [
+    {
+      "symbol": "TSLA",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/TSLA?period1=1388534400&period2=1767225600&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "file": "data/TSLA.json",
+      "sha256": "60ef793e83dd678f53bad5e4d97541ed7eecfc096fc82ed7108681651d2b1e8d"
+    },
+    {
+      "symbol": "^GSPC",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1388534400&period2=1767225600&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "file": "data/INDEX_GSPC.json",
+      "sha256": "a537f724b38d99b32fff9df74deaf6bb992e82d25751cd33d889f3c6e0a3f58e"
+    },
+    {
+      "symbol": "^IXIC",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?period1=1388534400&period2=1767225600&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "file": "data/INDEX_IXIC.json",
+      "sha256": "bae4f4e959dc1f3aace82d6721c89e7366c49cbc99f31933ac49ff03068c84ef"
+    },
+    {
+      "symbol": "^VIX",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EVIX?period1=1388534400&period2=1767225600&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "file": "data/INDEX_VIX.json",
+      "sha256": "0e559d9bab62f45e07bc6f93c8aaf7c6e25c45e37fd14e17a12d5c91f2afb487"
+    }
+  ],
+  "package_versions": {
+    "xgboost": "3.4.1",
+    "pandas": "2.2.3",
+    "numpy": "2.3.5",
+    "scikit-learn": "1.8.0",
+    "matplotlib": "3.10.8"
+  },
+  "feature_count": 54,
+  "selected_trees": 21,
+  "splits": {
+    "initial_train": {
+      "rows": 1758,
+      "first_signal_date": "2015-01-02",
+      "last_signal_date": "2021-12-23",
+      "last_target_date": "2021-12-31"
+    },
+    "validation": {
+      "rows": 496,
+      "first_signal_date": "2022-01-03",
+      "last_signal_date": "2023-12-21",
+      "last_target_date": "2023-12-29"
+    },
+    "final_train": {
+      "rows": 2259,
+      "first_signal_date": "2015-01-02",
+      "last_signal_date": "2023-12-21",
+      "last_target_date": "2023-12-29"
+    },
+    "test": {
+      "rows": 497,
+      "first_signal_date": "2024-01-02",
+      "last_signal_date": "2025-12-23",
+      "last_target_date": "2025-12-31"
+    }
+  },
+  "model_test_metrics": {
+    "mae_percentage_points": 6.7150548694718735,
+    "rmse_percentage_points": 9.038175824656939,
+    "direction_accuracy_pct": 49.29577464788733
+  },
+  "zero_return_baseline": {
+    "mae_percentage_points": 6.627927035076052,
+    "rmse_percentage_points": 8.999155056114297,
+    "direction_accuracy_pct": 50.50301810865191
+  },
+  "training_mean_baseline": {
+    "mae_percentage_points": 6.664295295842819,
+    "rmse_percentage_points": 8.938468091822301,
+    "direction_accuracy_pct": 49.49698189134809
+  },
+  "backtest": {
+    "raw_buy_signals": 68,
+    "completed_trades": 24,
+    "signals_skipped_while_in_trade": 44,
+    "winning_trades": 12,
+    "win_rate_pct": 50.0,
+    "mean_net_return_per_trade_pct": -1.0017014477414121,
+    "mean_gross_return_per_trade_pct": -0.8035066558450086,
+    "cumulative_net_return_pct": -27.87161418705162,
+    "cumulative_gross_return_pct": -24.325012978332406,
+    "final_portfolio_value": 7212.838581294836,
+    "max_drawdown_pct": -60.39630780624082,
+    "buy_and_hold_net_return_pct": 79.4711518208205,
+    "buy_and_hold_max_drawdown_pct": -53.765680118585216
+  },
+  "checks": [
+    "Unique, increasing price dates",
+    "Positive prices and valid OHLC ranges",
+    "Complete context dates",
+    "Feature prefix invariance",
+    "Training targets mature before validation/test",
+    "Finite features",
+    "No overlapping executed trades",
+    "No same-close execution",
+    "All positions closed by test end",
+    "Portfolio cash reconciles to product of non-overlapping trade returns"
+  ]
+}
